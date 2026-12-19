@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { CameraController } from '@/lib/camera';
 import { CONFIG } from '@/lib/config';
 import { DiagnosticsMode, ToggleState } from '@/lib/types';
@@ -50,8 +50,11 @@ export default function BlackHoleSimulation({
   const guiRef = useRef<DevGUIController | null>(null);
   const toggleStateRef = useRef(toggleState);
   const diagnosticsModeRef = useRef(diagnosticsMode);
-  toggleStateRef.current = toggleState;
-  diagnosticsModeRef.current = diagnosticsMode;
+
+  useLayoutEffect(() => {
+    toggleStateRef.current = toggleState;
+    diagnosticsModeRef.current = diagnosticsMode;
+  }, [toggleState, diagnosticsMode]);
 
   useEffect(() => {
     if (!containerRef.current || initRef.current) return;
