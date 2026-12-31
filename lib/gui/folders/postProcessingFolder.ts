@@ -25,7 +25,7 @@ export function createPostProcessingFolder(gui: GUI, config: PostProcessingFolde
     });
 
   bloomFolder
-    .add(params, 'bloomStrength', 0.0, 3.0, 0.1)
+    .add(params, 'bloomStrength', 0.0, 3.0, 0.01)
     .name('Strength')
     .onChange((value: number) => {
       pipeline.updateBloom(params.bloomThreshold, value, params.bloomRadius);
