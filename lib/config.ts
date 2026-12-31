@@ -29,7 +29,7 @@ export const CONFIG = {
   // Bloom post-processing
   bloom: {
     threshold: 0.1,
-    strength: 0.3,
+    strength: 0.09, // UnrealBloomPass scales linearly with this
     radius: 0.3,
     resolutionScale: 0.5, // Render bloom at half resolution for performance
   },

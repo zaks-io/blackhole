@@ -34,8 +34,11 @@ export function blurTexture(
   iterations: number = 1,
   brightness: number = 1.0
 ): THREE.Texture {
-  const width = texture.image?.width || 4096;
-  const height = texture.image?.height || 2048;
+  const image: unknown = texture.image;
+  if (!(image instanceof HTMLImageElement) || !image.width || !image.height) {
+    throw new Error('Starfield blur requires a loaded image');
+  }
+  const { width, height } = image;
 
   // Create two render targets for ping-pong blurring. The result is sampled
   // under extreme lensing minification, so it needs mips + anisotropy or the
